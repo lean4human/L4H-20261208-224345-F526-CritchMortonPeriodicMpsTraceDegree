@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $A=(A_0,A_1)$ range over pairs of complex $2\\times2$ matrices.",
+      "id": "complex-binary-core",
+      "lean_fragment": "abbrev PeriodicMpsCore := Fin 2 → Matrix (Fin 2) (Fin 2) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Psi_N(A)_w=\\operatorname{tr}(A_{w_1}\\cdots A_{w_N}), \\qquad w\\in\\{0,1\\}^N .",
+      "id": "ordered-affine-amplitudes",
+      "lean_fragment": "fun word => Matrix.trace (List.ofFn (fun i => A (word i))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau(A)=\\bigl(\\operatorname{tr}A_0,\\operatorname{tr}A_1,\\operatorname{tr}(A_0^2),\n\\operatorname{tr}(A_0 A_1),\\operatorname{tr}(A_1^2)\\bigr).",
+      "id": "trace-quotient",
+      "lean_fragment": "![Matrix.trace (A 0), Matrix.trace (A 1), Matrix.trace (A 0 * A 0),\n    Matrix.trace (A 0 * A 1), Matrix.trace (A 1 * A 1)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $X_N=\\overline{\\operatorname{im}\\Psi_N}^{\\,\\mathrm{Zar}}$ for the image closure.",
+      "id": "image-closure",
+      "lean_fragment": "{T | ∀ f : MvPolynomial (Fin N → Fin 2) ℂ,\n    (∀ A : PeriodicMpsCore, MvPolynomial.eval (periodicMpsTensor N A) f = 0) →\n      MvPolynomial.eval T f = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $N\\ge 5$, is there a nonempty Zariski-open subset of $X_N$",
+      "id": "generic-open",
+      "lean_fragment": "∀ N : ℕ, 5 ≤ N →\n    ∃ f : MvPolynomial (Fin N → Fin 2) ℂ,\n      (∃ A : PeriodicMpsCore, MvPolynomial.eval (periodicMpsTensor N A) f ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must $\\{\\,\\tau(A):\\Psi_N(A)=T\\,\\}$ have exactly $N$ elements on such an open subset?",
+      "id": "counting-entire-fiber",
+      "lean_fragment": "∀ T ∈ periodicMpsVariety N, MvPolynomial.eval T f ≠ 0 →\n        Nonempty (periodicMpsTraceFiber N T ≃ Fin N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82a88b42584b3c9ed34396760a614c13c3ce53a7",
+  "reading": {
+    "en": {
+      "contribution": "For every length N≥5, the question asks whether the full affine periodic binary bond-two tensor has exactly N trace-parameter preimages on a nonempty Zariski open.",
+      "credit": "Andrew Critch and Jason Morton posed Conjecture 12 in arXiv:1210.2812v1 (2012) and retained it in the fixed 2014 version v4. Adam Czapliński, Mateusz Michałek and Tim Seynnaeve proved the full claim in Theorem 3.30 of arXiv:1904.07563v1.",
+      "motivation": "The trace quotient accounts for simultaneous conjugation of the matrices and lets the generic ambiguity of reconstruction from the full periodic tensor be measured by a finite degree.",
+      "statement": "For each integer $N\\ge 5$, let $A=(A_0,A_1)$ range over pairs of complex $2\\times2$ matrices. The corresponding translation-invariant periodic matrix product tensor has amplitudes\n\\[\n\\Psi_N(A)_w=\\operatorname{tr}(A_{w_1}\\cdots A_{w_N}), \\qquad w\\in\\{0,1\\}^N .\n\\]\nWrite $X_N=\\overline{\\operatorname{im}\\Psi_N}^{\\,\\mathrm{Zar}}$ for the image closure. The trace algebra quotient has coordinates\n\\[\n\\tau(A)=\\bigl(\\operatorname{tr}A_0,\\operatorname{tr}A_1,\\operatorname{tr}(A_0^2),\n\\operatorname{tr}(A_0 A_1),\\operatorname{tr}(A_1^2)\\bigr).\n\\]\nThe traces of the length-$N$ words induce $\\phi_N:\\mathbb C^5\\simeq\\operatorname{Spec}C_{2,2}\\to X_N$.\n\nFor each $N\\ge 5$, is there a nonempty Zariski-open subset of $X_N$ on which every tensor $T$ has exactly $N$ distinct preimages under $\\phi_N$? Equivalently, must $\\{\\,\\tau(A):\\Psi_N(A)=T\\,\\}$ have exactly $N$ elements on such an open subset?",
+      "title": "Critch–Morton Conjecture 12 on the generic degree of the periodic matrix product state parametrization"
+    },
+    "zh": {
+      "contribution": "对每个 N≥5，猜想问完整复仿射周期二元键维数二张量的迹参数纤维，在某个非空 Zariski 开集上是否恰有 N 个互异点。",
+      "credit": "Andrew Critch 和 Jason Morton 于 2012 年的 arXiv:1210.2812v1 提出猜想 12，并在 2014 年固定版 v4 保留该猜想。Adam Czapliński、Mateusz Michałek 和 Tim Seynnaeve 在 arXiv:1904.07563v1 定理 3.30 证明全范围结论。",
+      "motivation": "迹代数商消去矩阵对同时共轭的自由度，使得从完整周期张量恢复参数的泛型歧义可以用有限次数度量。",
+      "statement": "对每个整数 $N\\ge 5$，令 $A=(A_0,A_1)$ 遍历复 $2\\times2$ 矩阵对。对应的平移不变周期边界矩阵乘积张量具有振幅\n\\[\n\\Psi_N(A)_w=\\operatorname{tr}(A_{w_1}\\cdots A_{w_N}), \\qquad w\\in\\{0,1\\}^N .\n\\]\n记像的 Zariski 闭包为 $X_N=\\overline{\\operatorname{im}\\Psi_N}^{\\,\\mathrm{Zar}}$。迹代数商的坐标为\n\\[\n\\tau(A)=\\bigl(\\operatorname{tr}A_0,\\operatorname{tr}A_1,\\operatorname{tr}(A_0^2),\n\\operatorname{tr}(A_0 A_1),\\operatorname{tr}(A_1^2)\\bigr).\n\\]\n长度为 $N$ 的字的迹诱导映射 $\\phi_N:\\mathbb C^5\\simeq\\operatorname{Spec}C_{2,2}\\to X_N$。\n\n对每个 $N\\ge 5$，$X_N$ 是否存在一个非空 Zariski 开集，使开集中的每个张量 $T$ 在 $\\phi_N$ 下恰有 $N$ 个互异的原像？等价地，$\\{\\,\\tau(A):\\Psi_N(A)=T\\,\\}$ 在这样的开集上是否总恰有 $N$ 个元素？",
+      "title": "Critch–Morton 猜想 12：周期边界矩阵乘积态迹参数映射的泛型次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224345-F526-CritchMortonPeriodicMpsTraceDegree",
+  "review_scope": {
+    "boundary_cases": "N=5 is included. The sampled N=4 count of eight is outside the conjecture. Zero and degenerate cores remain part of the source of the parametrization.",
+    "correspondence": {
+      "conclusion": "For every such length the full complex trace-quotient fiber has N distinct points on a nonempty relative Zariski open in the image closure.",
+      "correspondence": "All word amplitudes determine the same points as necklace coordinates because cyclic trace equalities hold throughout the closure. The quotient map is onto on complex points and word traces factor through it. Principal opens form a base and each nonempty relative open meets the dense image.",
+      "definitions": "The original uses the affine tensor of word traces for an unrestricted pair of complex 2×2 matrices. Its trace algebra quotient is affine 5-space on the two linear and three quadratic traces.",
+      "hypotheses": "The pair is shared at each site, the boundary is periodic, both dimensions are two, and each length N≥5 is covered.",
+      "reviewer": "site-review-8OsKVLtkWcn3dubWE5msPcMDRcnaLqup482NDsXK4ks",
+      "scope": "The generic N-to-one restatement specifies the same claim. Questions 1–2 and Conjectures 8–10 concern representability, ideals or marginal recovery.",
+      "source_statement": "Andrew Critch and Jason Morton, arXiv:1210.2812v4, §3.1, Conjecture 12 and its immediate restatement on p. 9, with Eq. (1) on p. 2. https://arxiv.org/html/1210.2812v4#ThmTheorem12"
+    },
+    "dependencies": "Critch–Morton Eq. (1) and §3.1, and for the quotient on complex points the construction in Czapliński–Michałek–Seynnaeve §3.3. Frozen Target.lean elaborated with pinned Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "N≥5, complex 2×2 matrix pairs, full affine binary tensors, and the five complex trace coordinates.",
+    "nonvacuity": "The open has a witness where f is nonzero on an actual amplitude tensor. Actual tensors belong to the closure, and every nonempty relative open meets the actual image.",
+    "preparer": "site-publication-82a88b42584b3c9ed34396760a614c13c3ce53a7",
+    "reviewer": "site-review-8OsKVLtkWcn3dubWE5msPcMDRcnaLqup482NDsXK4ks",
+    "source_sha256": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea",
+    "target_digest": "5babba170dae878696e24f8474e4cd6fcd4804181d9dd16f5a6b567ec6fd3849"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Critch",
+      "Jason Morton"
+    ],
+    "locator": "§3.1, Conjecture 12 and the paragraph immediately following it, printed and PDF p. 9. The map is defined by Eq. (1) in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Critch and Morton first posed the conjecture in their 2012 preprint and restated it in the 2014 version. The 2014 paper reports Gröbner-basis evidence from sampled fibers for lengths 4 through 10. Czapliński, Michałek, and Seynnaeve prove the full conjecture in Theorem 3.30 of arXiv:1904.07563v1. On the trace quotient a generic full tensor has precisely the preimages from simultaneous multiplication of the two matrices by the N-th roots of unity.",
+    "revision": "82a88b42584b3c9ed34396760a614c13c3ce53a7",
+    "sha256": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea"
+  },
+  "source_digest": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea",
+  "sources": {
+    "README.md": {
+      "sha256": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.Algebra.MvPolynomial.Eval\n\nabbrev PeriodicMpsCore := Fin 2 → Matrix (Fin 2) (Fin 2) ℂ\nabbrev PeriodicMpsTensor (N : ℕ) := (Fin N → Fin 2) → ℂ\n\n/-- Equation (1) with both bond dimensions equal to two.\nThe list product preserves the order of the sites. -/\nnoncomputable def periodicMpsTensor (N : ℕ) (A : PeriodicMpsCore) : PeriodicMpsTensor N :=\n  fun word => Matrix.trace (List.ofFn (fun i => A (word i))).prod\n\n/-- The five generators of the trace algebra in §3.1. -/\nnoncomputable def periodicMpsTraceCoordinates (A : PeriodicMpsCore) : Fin 5 → ℂ :=\n  ![Matrix.trace (A 0), Matrix.trace (A 1), Matrix.trace (A 0 * A 0),\n    Matrix.trace (A 0 * A 1), Matrix.trace (A 1 * A 1)]\n\n/-- The affine Zariski closure of the image, cut out by all polynomials\nthat vanish on the tensors of matrix pairs. -/\ndef periodicMpsVariety (N : ℕ) : Set (PeriodicMpsTensor N) :=\n  {T | ∀ f : MvPolynomial (Fin N → Fin 2) ℂ,\n    (∀ A : PeriodicMpsCore, MvPolynomial.eval (periodicMpsTensor N A) f = 0) →\n      MvPolynomial.eval T f = 0}\n\n/-- A point in a fiber of the trace parametrization is a trace tuple\nrealized by some matrix pair producing T. -/\ndef periodicMpsTraceFiber (N : ℕ) (T : PeriodicMpsTensor N) : Set (Fin 5 → ℂ) :=\n  {t | ∃ A : PeriodicMpsCore, periodicMpsTraceCoordinates A = t ∧ periodicMpsTensor N A = T}\n\n/-- On a nonempty principal open in the image closure, every trace fiber\nhas exactly N points. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 5 ≤ N →\n    ∃ f : MvPolynomial (Fin N → Fin 2) ℂ,\n      (∃ A : PeriodicMpsCore, MvPolynomial.eval (periodicMpsTensor N A) f ≠ 0) ∧\n      ∀ T ∈ periodicMpsVariety N, MvPolynomial.eval T f ≠ 0 →\n        Nonempty (periodicMpsTraceFiber N T ≃ Fin N)\n",
+    "state": "preparing",
+    "target_digest": "5babba170dae878696e24f8474e4cd6fcd4804181d9dd16f5a6b567ec6fd3849"
+  },
+  "target_id": "proposition"
+}
