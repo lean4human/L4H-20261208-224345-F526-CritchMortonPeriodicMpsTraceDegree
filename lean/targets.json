@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224345-F526-CritchMortonPeriodicMpsTraceDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $N\\ge 5$, let $A=(A_0,A_1)$ range over pairs of complex $2\\times2$ matrices. The corresponding translation-invariant periodic matrix product tensor has amplitudes\n\\[\n\\Psi_N(A)_w=\\operatorname{tr}(A_{w_1}\\cdots A_{w_N}), \\qquad w\\in\\{0,1\\}^N .\n\\]\nWrite $X_N=\\overline{\\operatorname{im}\\Psi_N}^{\\,\\mathrm{Zar}}$ for the image closure. The trace algebra quotient has coordinates\n\\[\n\\tau(A)=\\bigl(\\operatorname{tr}A_0,\\operatorname{tr}A_1,\\operatorname{tr}(A_0^2),\n\\operatorname{tr}(A_0 A_1),\\operatorname{tr}(A_1^2)\\bigr).\n\\]\nThe traces of the length-$N$ words induce $\\phi_N:\\mathbb C^5\\simeq\\operatorname{Spec}C_{2,2}\\to X_N$.\n\nFor each $N\\ge 5$, is there a nonempty Zariski-open subset of $X_N$ on which every tensor $T$ has exactly $N$ distinct preimages under $\\phi_N$? Equivalently, must $\\{\\,\\tau(A):\\Psi_N(A)=T\\,\\}$ have exactly $N$ elements on such an open subset?",
+          "title": "Critch–Morton Conjecture 12 on the generic degree of the periodic matrix product state parametrization",
+          "value": "The degree measures the ambiguity of reconstructing the translation-invariant bond-two parameters from a generic full tensor after simultaneous conjugation has been accounted for."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 5$，令 $A=(A_0,A_1)$ 遍历复 $2\\times2$ 矩阵对。对应的平移不变周期边界矩阵乘积张量具有振幅\n\\[\n\\Psi_N(A)_w=\\operatorname{tr}(A_{w_1}\\cdots A_{w_N}), \\qquad w\\in\\{0,1\\}^N .\n\\]\n记像的 Zariski 闭包为 $X_N=\\overline{\\operatorname{im}\\Psi_N}^{\\,\\mathrm{Zar}}$。迹代数商的坐标为\n\\[\n\\tau(A)=\\bigl(\\operatorname{tr}A_0,\\operatorname{tr}A_1,\\operatorname{tr}(A_0^2),\n\\operatorname{tr}(A_0 A_1),\\operatorname{tr}(A_1^2)\\bigr).\n\\]\n长度为 $N$ 的字的迹诱导映射 $\\phi_N:\\mathbb C^5\\simeq\\operatorname{Spec}C_{2,2}\\to X_N$。\n\n对每个 $N\\ge 5$，$X_N$ 是否存在一个非空 Zariski 开集，使开集中的每个张量 $T$ 在 $\\phi_N$ 下恰有 $N$ 个互异的原像？等价地，$\\{\\,\\tau(A):\\Psi_N(A)=T\\,\\}$ 在这样的开集上是否总恰有 $N$ 个元素？",
+          "title": "Critch–Morton 猜想 12：周期边界矩阵乘积态迹参数映射的泛型次数",
+          "value": "该次数刻画消去同时共轭后，从泛型完整张量恢复平移不变的键维数二参数时的歧义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Critch",
+          "Jason Morton"
+        ],
+        "locator": "§3.1, Conjecture 12 and the paragraph immediately following it, printed and PDF p. 9. The map is defined by Eq. (1) in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Critch and Morton first posed the conjecture in their 2012 preprint and restated it in the 2014 version. The 2014 paper reports Gröbner-basis evidence from sampled fibers for lengths 4 through 10. Czapliński, Michałek, and Seynnaeve prove the full conjecture in Theorem 3.30 of arXiv:1904.07563v1. On the trace quotient a generic full tensor has precisely the preimages from simultaneous multiplication of the two matrices by the N-th roots of unity.",
+        "revision": "82a88b42584b3c9ed34396760a614c13c3ce53a7",
+        "sha256": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea"
+      },
+      "state": "preparing",
+      "target_digest": "5babba170dae878696e24f8474e4cd6fcd4804181d9dd16f5a6b567ec6fd3849"
+    }
+  }
 }
