@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The type includes singular, zero and reducible pairs.",
+      "clause": "complex-binary-core",
+      "conclusion": "All complex matrix pairs are available when defining the state and fiber.",
+      "definitions": "The function index is the physical label. The two matrix indices are virtual.",
+      "dependencies": "Equation (1) gives the ambient core space. Section 3.1 specializes it to the binary case.",
+      "hypotheses": "Physical and virtual dimensions both equal two over ℂ.",
+      "nonvacuity": "Both the zero and identity pairs are available.",
+      "quantifiers": "At each permitted length the same unrestricted matrix-pair type supplies the parameters.",
+      "scope_and_credit": "Critch and Morton fix D=d=2 for Conjecture 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first relevant length is five. The formulas also define lower lengths outside the assertion.",
+      "clause": "ordered-affine-amplitudes",
+      "conclusion": "The result is the full affine complex tensor of Eq. (1).",
+      "definitions": "List.ofFn lists the site factors in increasing index order. List.prod uses the ordered matrix product.",
+      "dependencies": "Equation (1) and the equality of cyclically related word coordinates identify this ambient presentation with the necklace-coordinate presentation.",
+      "hypotheses": "The same A is used at each site. The trace implements periodic boundary conditions.",
+      "nonvacuity": "The core with A₀=I and A₁=0 has an all-zero-word amplitude of 2 at every relevant length.",
+      "quantifiers": "All binary words of length N index amplitudes for the same pair A.",
+      "scope_and_credit": "The original map uses affine amplitudes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degenerate pairs also map to well-defined tuples.",
+      "clause": "trace-quotient",
+      "conclusion": "They give the five ordered coordinates of the trace quotient.",
+      "definitions": "They are the two linear traces, the square trace of each matrix and the mixed quadratic trace.",
+      "dependencies": "Section 3.1 gives the five free generators. Czapliński, Michałek and Seynnaeve §3.3 record surjectivity and factorization of the amplitude map.",
+      "hypotheses": "The underlying ring is ℂ and the core consists of two 2×2 matrices.",
+      "nonvacuity": "The quotient map is surjective on complex points.",
+      "quantifiers": "The five functions are defined simultaneously for every core.",
+      "scope_and_credit": "The quote and Lean use the same generators of the quotient discussed by Critch and Morton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Potential limit points are included in X_N.",
+      "clause": "image-closure",
+      "conclusion": "The construction gives exactly the affine Zariski closure.",
+      "definitions": "X_N is the common zero locus of the vanishing ideal of the actual image.",
+      "dependencies": "The Zariski topology on the finite-dimensional affine coordinate space has polynomial zero sets as closed sets.",
+      "hypotheses": "Vanishing on the image means vanishing at the amplitude tensor of every complex core.",
+      "nonvacuity": "Every actual amplitude tensor belongs to this closure by direct substitution.",
+      "quantifiers": "For each N, membership tests every polynomial in all of the tensor coordinates.",
+      "scope_and_credit": "This is the closure in §1 and the target of the dominant map in §3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint N=5 is included. N=4 is outside the claim.",
+      "clause": "generic-open",
+      "conclusion": "A nonempty open in the irreducible X_N may be refined to a nonempty principal open, with the claimed fiber property preserved by restriction.",
+      "definitions": "The tested open is the intersection of X_N with the principal open f ≠ 0.",
+      "dependencies": "The closure of the polynomial image of irreducible affine space is irreducible. Principal opens form a base.",
+      "hypotheses": "The image is dense in X_N. Its witnessing point ensures the principal open is nonempty.",
+      "nonvacuity": "The witness rules out vacuity. Every nonempty relative open meets the actual image.",
+      "quantifiers": "Each N ≥ 5 has its own polynomial f and its own witness core.",
+      "scope_and_credit": "The paragraph immediately following Conjecture 12 specifies generically N-to-1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This requires exactly five points at N=5. Two core representatives of the same tuple give a single subtype element.",
+      "clause": "counting-entire-fiber",
+      "conclusion": "There are precisely N distinct complex trace-quotient points over T.",
+      "definitions": "The subtype has t exactly when some core A satisfies τ(A)=t and Ψ_N(A)=T. The equivalence to Fin N counts distinct tuples.",
+      "dependencies": "Surjectivity of the trace quotient on complex points and factorization of all word traces identify the subtype with the fiber of φ_N.",
+      "hypotheses": "The target is in X_N with f(T)≠0. Core representatives have no added genericity hypothesis.",
+      "nonvacuity": "The existence of the equivalence immediately gives a realized tuple over any T on the open because N≥5.",
+      "quantifiers": "For every T on the selected open, the entire fiber of trace tuples over T is counted.",
+      "scope_and_credit": "Critch and Morton posed the count. Czapliński, Michałek and Seynnaeve prove it in Theorem 3.30.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1c926b23da21637189dae25f15b221ad0b944691f51531e86690a0d989c8d22",
+  "repository": "lean4human/L4H-20261208-224345-F526-CritchMortonPeriodicMpsTraceDegree",
+  "reviewer_operation": "site-review-8OsKVLtkWcn3dubWE5msPcMDRcnaLqup482NDsXK4ks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv versions v1 and v4 give the same Conjecture 12. The published text in both languages, frozen manuscript and Lean target preserve the complex field, both dimensions, unchanged pair across sites, ordered cyclic trace amplitudes, affine closure, five free trace coordinates, all lengths N≥5 and exactly N distinct preimages on a nonempty open. Representing a quotient point by some matrix pair uses the surjective map in Czapliński–Michałek–Seynnaeve §3.3. Taking a nonempty principal open is equivalent by the basis property and density of actual tensors. Their Theorem 3.30 explicitly resolves this conjecture. Their Corollary 3.27 exhausts generic preimages, and joint multiplication by different N-th roots gives different trace tuples when a linear trace is nonzero. The original authors and dates, the original conjecture status, and the attribution and scope of the later written solution match the frozen publication.",
+  "source_digest": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea",
+  "target_id": "proposition"
+}

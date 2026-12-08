@@ -24,6 +24,30 @@
           "value": "该次数刻画消去同时共轭后，从泛型完整张量恢复平移不变的键维数二参数时的歧义。"
         }
       },
+      "review": {
+        "boundary_cases": "N=5 is included. The sampled N=4 count of eight is outside the conjecture. Zero and degenerate cores remain part of the source of the parametrization.",
+        "correspondence": {
+          "conclusion": "For every such length the full complex trace-quotient fiber has N distinct points on a nonempty relative Zariski open in the image closure.",
+          "correspondence": "All word amplitudes determine the same points as necklace coordinates because cyclic trace equalities hold throughout the closure. The quotient map is onto on complex points and word traces factor through it. Principal opens form a base and each nonempty relative open meets the dense image.",
+          "definitions": "The original uses the affine tensor of word traces for an unrestricted pair of complex 2×2 matrices. Its trace algebra quotient is affine 5-space on the two linear and three quadratic traces.",
+          "hypotheses": "The pair is shared at each site, the boundary is periodic, both dimensions are two, and each length N≥5 is covered.",
+          "reviewer": "site-review-8OsKVLtkWcn3dubWE5msPcMDRcnaLqup482NDsXK4ks",
+          "scope": "The generic N-to-one restatement specifies the same claim. Questions 1–2 and Conjectures 8–10 concern representability, ideals or marginal recovery.",
+          "source_statement": "Andrew Critch and Jason Morton, arXiv:1210.2812v4, §3.1, Conjecture 12 and its immediate restatement on p. 9, with Eq. (1) on p. 2. https://arxiv.org/html/1210.2812v4#ThmTheorem12"
+        },
+        "dependencies": "Critch–Morton Eq. (1) and §3.1, and for the quotient on complex points the construction in Czapliński–Michałek–Seynnaeve §3.3. Frozen Target.lean elaborated with pinned Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "N≥5, complex 2×2 matrix pairs, full affine binary tensors, and the five complex trace coordinates.",
+        "evidence": {
+          "audit_sha256": "cf4656c9e3a47c51f6c10508a102b85325eda51c81938d7d746ca63744acdbd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1c926b23da21637189dae25f15b221ad0b944691f51531e86690a0d989c8d22"
+        },
+        "nonvacuity": "The open has a witness where f is nonzero on an actual amplitude tensor. Actual tensors belong to the closure, and every nonempty relative open meets the actual image.",
+        "preparer": "site-publication-82a88b42584b3c9ed34396760a614c13c3ce53a7",
+        "reviewer": "site-review-8OsKVLtkWcn3dubWE5msPcMDRcnaLqup482NDsXK4ks",
+        "source_sha256": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea",
+        "target_digest": "5babba170dae878696e24f8474e4cd6fcd4804181d9dd16f5a6b567ec6fd3849"
+      },
       "source": {
         "authors": [
           "Andrew Critch",
@@ -35,7 +59,7 @@
         "revision": "82a88b42584b3c9ed34396760a614c13c3ce53a7",
         "sha256": "0b3e2c448bf657a4c81aa952979a7fd6d110919d411984807317b8ca4310ddea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5babba170dae878696e24f8474e4cd6fcd4804181d9dd16f5a6b567ec6fd3849"
     }
   }
